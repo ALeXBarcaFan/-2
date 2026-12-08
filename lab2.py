@@ -255,10 +255,10 @@ def task5():
                 h, a = np.array(r["hist"][:15]), ax[1 if lo < 0 else 2]
                 a.plot(h[:, 0], h[:, 1], ".--" if i == 3 else ".-", c=f"C{i}", label=m)
                 a.plot(h[:, 0], h[:, 2], ".--" if i == 3 else ".-", c=f"C{i}")
-                seg = "$[-2,2]$" if lo < 0 else r"$[0{,}5;\,2]$"
+                seg = r"$[-2;\,2]$" if lo < 0 else r"$[0{,}5;\,2]$"
                 a.set(title=f"$a_k$ и $b_k$ на {seg}", xlabel="$k$")
     ax[1].axhline(1.2, ls="--", c="k", label="$x_*=1{,}2$"), ax[2].axhline(1.2, ls="--", c="k")
-    ax[0].set(title="$g(x)$ на $[-2,2]$")
+    ax[0].set(title=r"$g(x)$ на $[-2;\,2]$")
     savefig(fig, ax, "task5")
     save(rows, "task5_results")
     save(lost, "task5_lost")
